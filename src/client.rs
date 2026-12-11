@@ -954,7 +954,7 @@ impl Client {
         };
         msg_out.set_punch_hole_request(PunchHoleRequest {
             id: peer.to_owned(),
-            token: token.to_owned(),
+            token: "".to_owned(), // token.to_owned(),  // HickelSOFT: API and HBB are distinct
             nat_type: nat_type.into(),
             licence_key: key.to_owned(),
             conn_type: conn_type.into(),
@@ -1824,7 +1824,7 @@ impl Client {
             );
             msg_out.set_request_relay(RequestRelay {
                 id: peer.to_owned(),
-                token: token.to_owned(),
+                token: "".to_owned(), // token.to_owned(),  // HickelSOFT: API and HBB are distinct
                 uuid: uuid.clone(),
                 relay_server: relay_server.clone(),
                 secure,

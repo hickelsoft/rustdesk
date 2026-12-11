@@ -16,11 +16,11 @@ use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 
 const UPLOAD_SYSINFO_TIMEOUT: Duration = Duration::from_secs(120);
-const TIME_CONN: Duration = Duration::from_secs(3);
+const TIME_CONN: Duration = Duration::from_secs(15); // HickelSOFT: Was 3s
 
 #[cfg(any(not(target_os = "ios"), test))]
 fn idle_heartbeat_interval() -> Duration {
-    const MIN_SECS: u64 = 15;
+    const MIN_SECS: u64 = 200; // HickelSOFT: Was 15s
     const MAX_SECS: u64 = 300;
     let value = Config::get_option(keys::OPTION_API_IDLE_HEARTBEAT_INTERVAL_SECONDS);
     let seconds = value.trim().parse::<u64>().unwrap_or(MIN_SECS);
