@@ -541,6 +541,21 @@ jobs:
         with:
           version: ${{ env.LLVM_VERSION }}
 
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install unzip -y --no-progress
+
+          $unzip = Get-Command unzip -ErrorAction SilentlyContinue
+
+          if (-not $unzip) {
+            throw "unzip installation failed or unzip.exe is not in PATH"
+          }
+
+          Write-Host "unzip found: $($unzip.Source)"
+          unzip -v
+
       - name: Install Rust toolchain
         shell: bash
         run: |

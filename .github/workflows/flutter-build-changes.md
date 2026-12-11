@@ -120,7 +120,26 @@ Ersetzen durch:
 - `name: Sign rustdesk self-extracted file`
 - `name: Upload signed Windows Sciter EXE`
 
-(3.3) HINZUFÜGEN: `name: Create encrypted zip (7-Zip, AES-256)` (vor Publish Release)
+(3.3) Hinzufügen nach Install LLVM and Clang
+
+```yaml
+      - name: Install unzip
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install unzip -y --no-progress
+
+          $unzip = Get-Command unzip -ErrorAction SilentlyContinue
+
+          if (-not $unzip) {
+            throw "unzip installation failed or unzip.exe is not in PATH"
+          }
+
+          Write-Host "unzip found: $($unzip.Source)"
+          unzip -v
+```
+
+(3.4) HINZUFÜGEN: `name: Create encrypted zip (7-Zip, AES-256)` (vor Publish Release)
 
 ```yaml
       - name: Create encrypted zip (7-Zip, AES-256)
@@ -139,7 +158,7 @@ Ersetzen durch:
             rustdesk
 ```	
 
-(3.4) ÄNDERN: `name: Publish Release`
+(3.5) ÄNDERN: `name: Publish Release`
 ```diff
 -            ./SignOutput/rustdesk-*.exe
 +            ./rustdesk-hickelsoft-win32.7z
