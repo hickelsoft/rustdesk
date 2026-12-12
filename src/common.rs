@@ -1078,9 +1078,9 @@ pub fn check_software_update() {
 
 pub(crate) fn release_id_from_update_url(update_url: &str) -> ResultType<String> {
     let url = url::Url::parse(update_url)?;
-    if url.scheme() != "https" || url.host_str() != Some("github.com") {
+    if url.scheme() != "https" || url.host_str() != Some("hickelsoft.de") {
         bail!(
-            "Update URL is not a GitHub HTTPS release URL: {}",
+            "Update URL is not a HickelSOFT release URL: {}",
             update_url
         );
     }
