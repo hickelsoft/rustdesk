@@ -1078,7 +1078,7 @@ pub fn check_software_update() {
 
 pub(crate) fn release_id_from_update_url(update_url: &str) -> ResultType<String> {
     let url = url::Url::parse(update_url)?;
-    if url.scheme() != "https" || url.host_str() != Some("hickelsoft.de") {
+    if url.scheme() != "https" || url.host_str() != Some("rustdesk.hickelsoft.de") {
         bail!(
             "Update URL is not a HickelSOFT release URL: {}",
             update_url
@@ -1106,8 +1106,8 @@ pub(crate) fn release_id_from_update_url(update_url: &str) -> ResultType<String>
     };
     let segments = segments.collect::<Vec<_>>();
     let release_id = match segments.as_slice() {
-        ["rustdesk", "rustdesk", "releases", "tag", release_id] => *release_id,
-        ["rustdesk", "rustdesk", "releases", "tag", release_id, ""] => *release_id,
+        ["version", release_id] => *release_id,
+        ["version", release_id, ""] => *release_id,
         _ => bail!(
             "Update URL is not a RustDesk release tag URL: {}",
             update_url
